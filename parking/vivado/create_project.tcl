@@ -38,7 +38,7 @@ update_compile_order -fileset sources_1
 update_compile_order -fileset sim_1
 
 # Open elaborated RTL schematic for inspection
-synth_design -rtl -rtl_skip_mlo -name rtl_1
+synth_design -rtl -name rtl_1
 show_schematic [get_cells -hier -filter {IS_PRIMITIVE == 0 || PARENT == ""}]
 
 puts "INFO: Project '$proj_name' created for $part_name and elaborated schematic opened."

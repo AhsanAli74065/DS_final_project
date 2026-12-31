@@ -1,0 +1,46 @@
+#-----------------------------------------------------------
+# Vivado v2018.2 (64-bit)
+# SW Build 2258646 on Thu Jun 14 20:03:12 MDT 2018
+# IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+# Start of session at: Thu Dec 31 19:45:26 2026
+# Process ID: 9984
+# Current directory: C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado
+# Command line: vivado.exe -source create_project.tcl
+# Log file: C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado/vivado.log
+# Journal file: C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado\vivado.jou
+#-----------------------------------------------------------
+start_gui
+source create_project.tcl
+# set proj_name "smart_parking"
+# set proj_dir  "./proj"
+# set part_name "xc7a100tcsg324-1"
+# create_project -force $proj_name $proj_dir -part $part_name
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado/proj'
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Vivado/2018.2/data/ip'.
+create_project: Time (s): cpu = 00:00:13 ; elapsed = 00:00:06 . Memory (MB): peak = 872.465 ; gain = 154.508
+# add_files -fileset sources_1 [list \
+#     ../src/sync_debounce.sv \
+#     ../src/slot_encoder.sv \
+#     ../src/parking_fsm.sv \
+#     ../src/gate_timer.sv \
+#     ../src/seven_seg_driver.sv \
+#     ../src/parking_top.sv \
+# ]
+# add_files -fileset sim_1 [list \
+#     ../tb/parking_top_tb.sv \
+# ]
+# add_files -fileset constrs_1 [list \
+#     ../constraints/nexys_a7_100t.xdc \
+# ]
+# set_property top parking_top [current_fileset]
+# set_property top parking_top_tb [get_filesets sim_1]
+# update_compile_order -fileset sources_1
+# update_compile_order -fileset sim_1
+# synth_design -rtl -rtl_skip_mlo -name rtl_1
+ERROR: [Common 17-170] Unknown option '-rtl_skip_mlo', please type 'synth_design -help' for usage info.
+update_compile_order -fileset sources_1
+exit
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 31 19:47:34 2026...

@@ -1,0 +1,403 @@
+#-----------------------------------------------------------
+# Vivado v2018.2 (64-bit)
+# SW Build 2258646 on Thu Jun 14 20:03:12 MDT 2018
+# IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+# Start of session at: Thu Dec 31 19:51:18 2026
+# Process ID: 10544
+# Current directory: C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado/proj/smart_parking.runs/synth_1
+# Command line: vivado.exe -log parking_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source parking_top.tcl
+# Log file: C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado/proj/smart_parking.runs/synth_1/parking_top.vds
+# Journal file: C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado/proj/smart_parking.runs/synth_1\vivado.jou
+#-----------------------------------------------------------
+source parking_top.tcl -notrace
+Command: synth_design -top parking_top -part xc7a100tcsg324-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: Launching helper process for spawning children vivado processes
+INFO: Helper process launched with PID 10108 
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 415.242 ; gain = 98.051
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'parking_top' [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_top.sv:11]
+	Parameter DEBOUNCE_LIMIT bound to: 32'sb00000000000011110100001001000000 
+	Parameter GATE_OPEN_CYCLES bound to: 32'sb00010001111000011010001100000000 
+	Parameter REFRESH_CYCLES bound to: 32'sb00000000000000011000011010100000 
+INFO: [Synth 8-6157] synthesizing module 'sync_debounce' [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/sync_debounce.sv:10]
+	Parameter WIDTH bound to: 32'sb00000000000000000000000000000110 
+	Parameter DEBOUNCE_LIMIT bound to: 32'sb00000000000011110100001001000000 
+	Parameter CNT_W bound to: 32'sb00000000000000000000000000010100 
+INFO: [Synth 8-5534] Detected attribute (* ASYNC_REG = "TRUE" *) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/sync_debounce.sv:25]
+INFO: [Synth 8-5534] Detected attribute (* ASYNC_REG = "TRUE" *) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/sync_debounce.sv:26]
+INFO: [Synth 8-6155] done synthesizing module 'sync_debounce' (1#1) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/sync_debounce.sv:10]
+INFO: [Synth 8-6157] synthesizing module 'slot_encoder' [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/slot_encoder.sv:11]
+INFO: [Synth 8-6155] done synthesizing module 'slot_encoder' (2#1) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/slot_encoder.sv:11]
+INFO: [Synth 8-6157] synthesizing module 'parking_fsm' [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_fsm.sv:12]
+INFO: [Synth 8-226] default block is never used [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_fsm.sv:45]
+INFO: [Synth 8-6155] done synthesizing module 'parking_fsm' (3#1) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_fsm.sv:12]
+INFO: [Synth 8-6157] synthesizing module 'gate_timer' [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/gate_timer.sv:10]
+	Parameter GATE_OPEN_CYCLES bound to: 32'sb00010001111000011010001100000000 
+	Parameter CNT_W bound to: 32'sb00000000000000000000000000011101 
+INFO: [Synth 8-6155] done synthesizing module 'gate_timer' (4#1) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/gate_timer.sv:10]
+INFO: [Synth 8-6157] synthesizing module 'seven_seg_driver' [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/seven_seg_driver.sv:12]
+	Parameter REFRESH_CYCLES bound to: 32'sb00000000000000011000011010100000 
+	Parameter SEG_0 bound to: 7'b1000000 
+	Parameter SEG_1 bound to: 7'b1111001 
+	Parameter SEG_2 bound to: 7'b0100100 
+	Parameter SEG_3 bound to: 7'b0110000 
+	Parameter SEG_4 bound to: 7'b0011001 
+	Parameter SEG_DASH bound to: 7'b0111111 
+	Parameter SEG_OFF bound to: 7'b1111111 
+	Parameter CNT_W bound to: 32'sb00000000000000000000000000010001 
+INFO: [Synth 8-6155] done synthesizing module 'seven_seg_driver' (5#1) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/seven_seg_driver.sv:12]
+INFO: [Synth 8-6155] done synthesizing module 'parking_top' (6#1) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_top.sv:11]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 469.660 ; gain = 152.469
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 469.660 ; gain = 152.469
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 469.660 ; gain = 152.469
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/constraints/nexys_a7_100t.xdc]
+Finished Parsing XDC File [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/constraints/nexys_a7_100t.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/constraints/nexys_a7_100t.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/parking_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/parking_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 846.195 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 846.195 ; gain = 529.004
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:23 ; elapsed = 00:00:26 . Memory (MB): peak = 846.195 ; gain = 529.004
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:23 ; elapsed = 00:00:26 . Memory (MB): peak = 846.195 ; gain = 529.004
+---------------------------------------------------------------------------------
+INFO: [Synth 8-5546] ROM "clean_level" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "clean_level" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "clean_level" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "clean_level" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "clean_level" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "clean_level" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'parking_fsm'
+INFO: [Synth 8-5544] ROM "next_state" won't be mapped to Block RAM because address size (1) smaller than threshold (5)
+INFO: [Synth 8-5546] ROM "digit_sel" won't be mapped to RAM because it is too sparse
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                               00 |                               00
+                    FULL |                               01 |                               11
+               OPEN_EXIT |                               10 |                               10
+              OPEN_ENTRY |                               11 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'parking_fsm'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:24 ; elapsed = 00:00:26 . Memory (MB): peak = 846.195 ; gain = 529.004
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     29 Bit       Adders := 1     
+	   2 Input     20 Bit       Adders := 6     
+	   2 Input     17 Bit       Adders := 1     
+	   4 Input      3 Bit       Adders := 1     
++---Registers : 
+	               29 Bit    Registers := 1     
+	               20 Bit    Registers := 6     
+	               17 Bit    Registers := 1     
+	                6 Bit    Registers := 3     
+	                1 Bit    Registers := 7     
++---Muxes : 
+	   2 Input     29 Bit        Muxes := 1     
+	   2 Input     20 Bit        Muxes := 6     
+	   2 Input     17 Bit        Muxes := 1     
+	   2 Input      8 Bit        Muxes := 1     
+	   7 Input      7 Bit        Muxes := 1     
+	   5 Input      3 Bit        Muxes := 1     
+	   2 Input      3 Bit        Muxes := 1     
+	   4 Input      2 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 4     
+	   2 Input      1 Bit        Muxes := 20    
+	   4 Input      1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Hierarchical Component Statistics 
+---------------------------------------------------------------------------------
+Hierarchical RTL Component report 
+Module sync_debounce 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     20 Bit       Adders := 6     
++---Registers : 
+	               20 Bit    Registers := 6     
+	                6 Bit    Registers := 3     
+	                1 Bit    Registers := 6     
++---Muxes : 
+	   2 Input     20 Bit        Muxes := 6     
+	   2 Input      1 Bit        Muxes := 12    
+Module slot_encoder 
+Detailed RTL Component Info : 
++---Adders : 
+	   4 Input      3 Bit       Adders := 1     
++---Muxes : 
+	   5 Input      3 Bit        Muxes := 1     
+Module parking_fsm 
+Detailed RTL Component Info : 
++---Muxes : 
+	   4 Input      2 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 4     
+	   2 Input      1 Bit        Muxes := 6     
+	   4 Input      1 Bit        Muxes := 1     
+Module gate_timer 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     29 Bit       Adders := 1     
++---Registers : 
+	               29 Bit    Registers := 1     
++---Muxes : 
+	   2 Input     29 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 1     
+Module seven_seg_driver 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     17 Bit       Adders := 1     
++---Registers : 
+	               17 Bit    Registers := 1     
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   2 Input     17 Bit        Muxes := 1     
+	   2 Input      8 Bit        Muxes := 1     
+	   7 Input      7 Bit        Muxes := 1     
+	   2 Input      3 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Hierarchical Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+Warning: Parallel synthesis criteria is not met 
+INFO: [Synth 8-5546] ROM "u_sync_debounce/clean_level" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "u_sync_debounce/clean_level" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "u_sync_debounce/clean_level" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "u_sync_debounce/clean_level" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "u_sync_debounce/clean_level" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "u_sync_debounce/clean_level" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "u_seven_seg/digit_sel" won't be mapped to RAM because it is too sparse
+WARNING: [Synth 8-3917] design parking_top has port an[7] driven by constant 1
+WARNING: [Synth 8-3917] design parking_top has port an[6] driven by constant 1
+WARNING: [Synth 8-3917] design parking_top has port an[5] driven by constant 1
+WARNING: [Synth 8-3917] design parking_top has port an[3] driven by constant 1
+WARNING: [Synth 8-3917] design parking_top has port an[2] driven by constant 1
+WARNING: [Synth 8-3917] design parking_top has port an[1] driven by constant 1
+WARNING: [Synth 8-3332] Sequential element (u_sync_debounce/prev_level_reg[3]) is unused and will be removed from module parking_top.
+WARNING: [Synth 8-3332] Sequential element (u_sync_debounce/prev_level_reg[2]) is unused and will be removed from module parking_top.
+WARNING: [Synth 8-3332] Sequential element (u_sync_debounce/prev_level_reg[1]) is unused and will be removed from module parking_top.
+WARNING: [Synth 8-3332] Sequential element (u_sync_debounce/prev_level_reg[0]) is unused and will be removed from module parking_top.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:25 ; elapsed = 00:00:28 . Memory (MB): peak = 846.195 ; gain = 529.004
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:32 ; elapsed = 00:00:36 . Memory (MB): peak = 846.195 ; gain = 529.004
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:33 ; elapsed = 00:00:37 . Memory (MB): peak = 866.188 ; gain = 548.996
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:33 ; elapsed = 00:00:37 . Memory (MB): peak = 866.188 ; gain = 548.996
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:34 ; elapsed = 00:00:38 . Memory (MB): peak = 866.188 ; gain = 548.996
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:34 ; elapsed = 00:00:38 . Memory (MB): peak = 866.188 ; gain = 548.996
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:34 ; elapsed = 00:00:38 . Memory (MB): peak = 866.188 ; gain = 548.996
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:34 ; elapsed = 00:00:38 . Memory (MB): peak = 866.188 ; gain = 548.996
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:34 ; elapsed = 00:00:38 . Memory (MB): peak = 866.188 ; gain = 548.996
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:34 ; elapsed = 00:00:38 . Memory (MB): peak = 866.188 ; gain = 548.996
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |BUFG   |     1|
+|2     |CARRY4 |    44|
+|3     |LUT1   |     9|
+|4     |LUT2   |   117|
+|5     |LUT3   |    21|
+|6     |LUT4   |    35|
+|7     |LUT5   |    34|
+|8     |LUT6   |    34|
+|9     |FDRE   |   189|
+|10    |IBUF   |     8|
+|11    |OBUF   |    21|
++------+-------+------+
+
+Report Instance Areas: 
++------+------------------+-----------------+------+
+|      |Instance          |Module           |Cells |
++------+------------------+-----------------+------+
+|1     |top               |                 |   513|
+|2     |  u_gate_timer    |gate_timer       |    83|
+|3     |  u_parking_fsm   |parking_fsm      |     3|
+|4     |  u_seven_seg     |seven_seg_driver |    45|
+|5     |  u_sync_debounce |sync_debounce    |   352|
++------+------------------+-----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:34 ; elapsed = 00:00:38 . Memory (MB): peak = 866.188 ; gain = 548.996
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 10 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:13 ; elapsed = 00:00:18 . Memory (MB): peak = 866.188 ; gain = 172.461
+Synthesis Optimization Complete : Time (s): cpu = 00:00:34 ; elapsed = 00:00:38 . Memory (MB): peak = 866.188 ; gain = 548.996
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-17] Analyzing 52 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Common 17-83] Releasing license: Synthesis
+44 Infos, 10 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:36 ; elapsed = 00:00:41 . Memory (MB): peak = 866.188 ; gain = 561.883
+WARNING: [Constraints 18-5210] No constraint will be written out.
+INFO: [Common 17-1381] The checkpoint 'C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado/proj/smart_parking.runs/synth_1/parking_top.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file parking_top_utilization_synth.rpt -pb parking_top_utilization_synth.pb
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.059 . Memory (MB): peak = 866.188 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 31 19:52:05 2026...

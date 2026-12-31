@@ -1,0 +1,50 @@
+{C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/gate_timer.sv} {1 {vlog -work work -vopt -sv -stats=none {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/gate_timer.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling module gate_timer
+
+Top level modules:
+	gate_timer
+
+} {} {}} {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_fsm.sv} {1 {vlog -work work -vopt -sv -stats=none {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_fsm.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling module parking_fsm
+
+Top level modules:
+	parking_fsm
+
+} {} {}} {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/slot_encoder.sv} {1 {vlog -work work -vopt -sv -stats=none {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/slot_encoder.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling module slot_encoder
+
+Top level modules:
+	slot_encoder
+
+} {} {}} {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/sync_debounce.sv} {1 {vlog -work work -vopt -sv -stats=none {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/sync_debounce.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling module sync_debounce
+
+Top level modules:
+	sync_debounce
+
+} {} {}} {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/tb/parking_top_tb.sv} {1 {vlog -work work -vopt -sv -stats=none {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/tb/parking_top_tb.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling module parking_top_tb
+
+Top level modules:
+	parking_top_tb
+
+} {} {}} {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_top.sv} {1 {vlog -work work -vopt -sv -stats=none {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_top.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling module parking_top
+
+Top level modules:
+	parking_top
+
+} {} {}} {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/seven_seg_driver.sv} {1 {vlog -work work -vopt -sv -stats=none {C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/seven_seg_driver.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling module seven_seg_driver
+
+Top level modules:
+	seven_seg_driver
+
+} {} {}}

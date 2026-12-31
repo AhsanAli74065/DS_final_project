@@ -1,0 +1,149 @@
+#-----------------------------------------------------------
+# Vivado v2018.2 (64-bit)
+# SW Build 2258646 on Thu Jun 14 20:03:12 MDT 2018
+# IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+# Start of session at: Thu Dec 31 19:48:05 2026
+# Process ID: 7412
+# Current directory: C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado
+# Command line: vivado.exe -source create_project.tcl
+# Log file: C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado/vivado.log
+# Journal file: C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado\vivado.jou
+#-----------------------------------------------------------
+start_gui
+source create_project.tcl
+# set proj_name "smart_parking"
+# set proj_dir  "./proj"
+# set part_name "xc7a100tcsg324-1"
+# create_project -force $proj_name $proj_dir -part $part_name
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado/proj'
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Vivado/2018.2/data/ip'.
+create_project: Time (s): cpu = 00:00:12 ; elapsed = 00:00:06 . Memory (MB): peak = 833.938 ; gain = 106.805
+# add_files -fileset sources_1 [list \
+#     ../src/sync_debounce.sv \
+#     ../src/slot_encoder.sv \
+#     ../src/parking_fsm.sv \
+#     ../src/gate_timer.sv \
+#     ../src/seven_seg_driver.sv \
+#     ../src/parking_top.sv \
+# ]
+# add_files -fileset sim_1 [list \
+#     ../tb/parking_top_tb.sv \
+# ]
+# add_files -fileset constrs_1 [list \
+#     ../constraints/nexys_a7_100t.xdc \
+# ]
+# set_property top parking_top [current_fileset]
+# set_property top parking_top_tb [get_filesets sim_1]
+# update_compile_order -fileset sources_1
+# update_compile_order -fileset sim_1
+# synth_design -rtl -name rtl_1
+Command: synth_design -rtl -name rtl_1
+Starting synth_design
+Using part: xc7a100tcsg324-1
+Top: parking_top
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 929.125 ; gain = 95.188
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'parking_top' [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_top.sv:11]
+	Parameter DEBOUNCE_LIMIT bound to: 32'sb00000000000011110100001001000000 
+	Parameter GATE_OPEN_CYCLES bound to: 32'sb00010001111000011010001100000000 
+	Parameter REFRESH_CYCLES bound to: 32'sb00000000000000011000011010100000 
+INFO: [Synth 8-6157] synthesizing module 'sync_debounce' [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/sync_debounce.sv:10]
+	Parameter WIDTH bound to: 32'sb00000000000000000000000000000110 
+	Parameter DEBOUNCE_LIMIT bound to: 32'sb00000000000011110100001001000000 
+	Parameter CNT_W bound to: 32'sb00000000000000000000000000010100 
+INFO: [Synth 8-5534] Detected attribute (* ASYNC_REG = "TRUE" *) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/sync_debounce.sv:25]
+INFO: [Synth 8-5534] Detected attribute (* ASYNC_REG = "TRUE" *) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/sync_debounce.sv:26]
+INFO: [Synth 8-6155] done synthesizing module 'sync_debounce' (1#1) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/sync_debounce.sv:10]
+INFO: [Synth 8-6157] synthesizing module 'slot_encoder' [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/slot_encoder.sv:11]
+INFO: [Synth 8-6155] done synthesizing module 'slot_encoder' (2#1) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/slot_encoder.sv:11]
+INFO: [Synth 8-6157] synthesizing module 'parking_fsm' [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_fsm.sv:12]
+INFO: [Synth 8-226] default block is never used [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_fsm.sv:45]
+INFO: [Synth 8-6155] done synthesizing module 'parking_fsm' (3#1) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_fsm.sv:12]
+INFO: [Synth 8-6157] synthesizing module 'gate_timer' [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/gate_timer.sv:10]
+	Parameter GATE_OPEN_CYCLES bound to: 32'sb00010001111000011010001100000000 
+	Parameter CNT_W bound to: 32'sb00000000000000000000000000011101 
+INFO: [Synth 8-6155] done synthesizing module 'gate_timer' (4#1) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/gate_timer.sv:10]
+INFO: [Synth 8-6157] synthesizing module 'seven_seg_driver' [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/seven_seg_driver.sv:12]
+	Parameter REFRESH_CYCLES bound to: 32'sb00000000000000011000011010100000 
+	Parameter SEG_0 bound to: 7'b1000000 
+	Parameter SEG_1 bound to: 7'b1111001 
+	Parameter SEG_2 bound to: 7'b0100100 
+	Parameter SEG_3 bound to: 7'b0110000 
+	Parameter SEG_4 bound to: 7'b0011001 
+	Parameter SEG_DASH bound to: 7'b0111111 
+	Parameter SEG_OFF bound to: 7'b1111111 
+	Parameter CNT_W bound to: 32'sb00000000000000000000000000010001 
+INFO: [Synth 8-6155] done synthesizing module 'seven_seg_driver' (5#1) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/seven_seg_driver.sv:12]
+INFO: [Synth 8-6155] done synthesizing module 'parking_top' (6#1) [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/src/parking_top.sv:11]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 984.812 ; gain = 150.875
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 984.812 ; gain = 150.875
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 984.812 ; gain = 150.875
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/constraints/nexys_a7_100t.xdc]
+Finished Parsing XDC File [C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/constraints/nexys_a7_100t.xdc]
+Completed Processing XDC Constraints
+
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+RTL Elaboration Complete:  : Time (s): cpu = 00:00:40 ; elapsed = 00:00:36 . Memory (MB): peak = 1373.348 ; gain = 539.410
+19 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:40 ; elapsed = 00:00:36 . Memory (MB): peak = 1373.348 ; gain = 539.410
+# show_schematic [get_cells -hier -filter {IS_PRIMITIVE == 0 || PARENT == ""}]
+# puts "INFO: Project '$proj_name' created for $part_name and elaborated schematic opened."
+INFO: Project 'smart_parking' created for xc7a100tcsg324-1 and elaborated schematic opened.
+update_compile_order -fileset sources_1
+launch_runs impl_1 -to_step write_bitstream -jobs 2
+[Thu Dec 31 19:51:17 2026] Launched synth_1...
+Run output will be captured here: C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado/proj/smart_parking.runs/synth_1/runme.log
+[Thu Dec 31 19:51:17 2026] Launched impl_1...
+Run output will be captured here: C:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/vivado/proj/smart_parking.runs/impl_1/runme.log
+open_hw
+open_run impl_1
+INFO: [Netlist 29-17] Analyzing 52 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.107 . Memory (MB): peak = 2004.203 ; gain = 0.000
+Restored from archive | CPU: 0.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.107 . Memory (MB): peak = 2004.203 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+open_run: Time (s): cpu = 00:00:15 ; elapsed = 00:00:14 . Memory (MB): peak = 2064.363 ; gain = 649.258
+close_project
+exit
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 31 19:57:05 2026...

@@ -1,0 +1,190 @@
+m255
+K4
+z2
+!s99 nomlopt
+!s11f vlog 2021.1 2021.01, Jan 19 2021
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/Ahsan/Documents/University/Sem 3/DS/final_projec/final_projec/parking/sim
+T_opt
+Z1 !s110 1798727802
+VMo>1N?3XEh9[n[M>W`L9S3
+04 14 4 work parking_top_tb fast 0
+=1-601895410a71-6b36687a-169-292c
+!s124 OEM100
+o-quiet -auto_acc_if_foreign -work work +acc
+Z2 tCvgOpt 0
+n@_opt
+OL;O;2021.1;73
+vgate_timer
+Z3 DXx6 sv_std 3 std 0 22 9oUSJO;AeEaW`l:M@^WG92
+R1
+!i10b 1
+!s100 802eRk4BJXPVl>U7`:o8F1
+Ig>3Wi]3Y[`8IY@JHHVXZ@3
+S1
+R0
+Z4 w1798523988
+8../src/gate_timer.sv
+F../src/gate_timer.sv
+!i122 0
+L0 10 33
+Z5 VDg1SIo80bB@j0V0VzS_@n1
+Z6 OL;L;2021.1;73
+r1
+!s85 0
+31
+Z7 !s108 1798727802.000000
+Z8 !s107 ../tb/parking_top_tb.sv|../src/parking_top.sv|../src/seven_seg_driver.sv|../src/gate_timer.sv|../src/parking_fsm.sv|../src/slot_encoder.sv|../src/sync_debounce.sv|
+Z9 !s90 -reportprogress|300|-sv|-work|work|../src/sync_debounce.sv|../src/slot_encoder.sv|../src/parking_fsm.sv|../src/gate_timer.sv|../src/seven_seg_driver.sv|../src/parking_top.sv|../tb/parking_top_tb.sv|
+!i113 0
+Z10 o-sv -work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R2
+vparking_fsm
+R3
+R1
+!i10b 1
+!s100 XWVi1NeDTM0NHXfU:If9c3
+ImJ8Ai3mEQeWhPcXJ7TgGR2
+S1
+R0
+Z11 w1798523987
+8../src/parking_fsm.sv
+F../src/parking_fsm.sv
+!i122 0
+L0 12 80
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R2
+vparking_top
+R3
+R1
+!i10b 1
+!s100 Q=>_m;ITGSL21=@h0Xme21
+I;UTa0B6e_T`5[`JOWg8E]2
+S1
+R0
+R4
+8../src/parking_top.sv
+F../src/parking_top.sv
+!i122 0
+L0 11 103
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R2
+vparking_top_tb
+R3
+R1
+!i10b 1
+!s100 Z@8DPR4?3n4;0lI31@6OR2
+IO=ODNCOlMWoMnHFdfPkj83
+S1
+R0
+w1798523898
+8../tb/parking_top_tb.sv
+F../tb/parking_top_tb.sv
+!i122 0
+L0 14 387
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R2
+vseven_seg_driver
+R3
+R1
+!i10b 1
+!s100 Ici:HE^9XQ30QL1gd_aVN3
+I3I8NMNzR4chhB10Q3]P[H2
+S1
+R0
+R4
+8../src/seven_seg_driver.sv
+F../src/seven_seg_driver.sv
+!i122 0
+L0 12 78
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R2
+vslot_encoder
+R3
+R1
+!i10b 1
+!s100 bbTN>`SA`6nMiJ9eAglz43
+ICH_>44?WUZXJoXjD]PY>W0
+S1
+R0
+R11
+8../src/slot_encoder.sv
+F../src/slot_encoder.sv
+!i122 0
+L0 11 37
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R2
+vsync_debounce
+R3
+R1
+!i10b 1
+!s100 UT9?YmIIhLGL[EK01aRP20
+I8hb9hS]0b[=5Oa`TFJSkJ0
+S1
+R0
+R11
+8../src/sync_debounce.sv
+F../src/sync_debounce.sv
+!i122 0
+L0 10 70
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R2
