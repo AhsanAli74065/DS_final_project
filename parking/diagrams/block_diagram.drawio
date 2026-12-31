@@ -1,0 +1,209 @@
+<mxfile host="app.diagrams.net" modified="2026-12-29T06:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="parking-block-diagram" name="Block Diagram">
+    <mxGraphModel dx="1440" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="Smart Parking System — Top-Level Block Diagram (parking_top, Nexys A7-100T)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F2A43;strokeColor=#0F2A43;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="1360" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- Outer parking_top Container -->
+        <mxCell id="top_box" value="parking_top  (DEBOUNCE_LIMIT=1_000_000, GATE_OPEN_CYCLES=300_000_000, REFRESH_CYCLES=100_000)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fillColor=#F8FAFC;strokeColor=#0F2A43;strokeWidth=2;dashed=1;fontColor=#0F2A43;fontFamily=Calibri;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="190" y="65" width="1010" height="645" as="geometry"/>
+        </mxCell>
+
+        <!-- External Inputs (Left) -->
+        <mxCell id="in_sw" value="&lt;b&gt;sw_slot[3:0]&lt;/b&gt;&lt;br&gt;SW0–SW3 (J15,L16,M13,R15)&lt;br&gt;1 = occupied" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2F7;strokeColor=#0F2A43;fontColor=#1E293B;fontFamily=Calibri;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="130" width="145" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="in_entry" value="&lt;b&gt;btn_entry&lt;/b&gt;&lt;br&gt;BTNL (P17)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2F7;strokeColor=#0F2A43;fontColor=#1E293B;fontFamily=Calibri;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="210" width="145" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="in_exit" value="&lt;b&gt;btn_exit&lt;/b&gt;&lt;br&gt;BTNR (M17)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2F7;strokeColor=#0F2A43;fontColor=#1E293B;fontFamily=Calibri;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="278" width="145" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="in_clk" value="&lt;b&gt;clk&lt;/b&gt; (100 MHz, E3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=1.5;fontColor=#1E293B;fontFamily=Calibri;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="575" width="145" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="in_rst" value="&lt;b&gt;rst&lt;/b&gt; (BTNC, N17)&lt;br&gt;active high, sync" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontColor=#1E293B;fontFamily=Calibri;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="635" width="145" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- Internal Modules -->
+        <mxCell id="mod_sync" value="&lt;b&gt;u_sync_debounce&lt;/b&gt;&lt;br&gt;(sync_debounce)&lt;br&gt;&lt;br&gt;2-FF Synchronizer +&lt;br&gt;Counter Debouncer&lt;br&gt;WIDTH = 6&lt;br&gt;Outputs: clean_level,&lt;br&gt;1-cycle rise_pulse" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E7490;strokeColor=#0F2A43;strokeWidth=1.5;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="240" y="130" width="185" height="195" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mod_enc" value="&lt;b&gt;u_slot_encoder&lt;/b&gt;&lt;br&gt;(slot_encoder)&lt;br&gt;&lt;br&gt;Combinational&lt;br&gt;Priority Encoder&lt;br&gt;&amp;amp; Free Slot Counter" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E7490;strokeColor=#0F2A43;strokeWidth=1.5;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="545" y="115" width="190" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mod_fsm" value="&lt;b&gt;u_parking_fsm&lt;/b&gt;&lt;br&gt;(parking_fsm)&lt;br&gt;&lt;br&gt;Moore FSM:&lt;br&gt;IDLE, OPEN_ENTRY,&lt;br&gt;OPEN_EXIT, FULL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7C3AED;strokeColor=#0F2A43;strokeWidth=1.5;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="545" y="330" width="190" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mod_timer" value="&lt;b&gt;u_gate_timer&lt;/b&gt;&lt;br&gt;(gate_timer)&lt;br&gt;&lt;br&gt;29-bit Cycle Counter&lt;br&gt;Counts while enable = 1&lt;br&gt;Asserts done at limit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E7490;strokeColor=#0F2A43;strokeWidth=1.5;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="545" y="540" width="190" height="115" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mod_seg" value="&lt;b&gt;u_seven_seg&lt;/b&gt;&lt;br&gt;(seven_seg_driver)&lt;br&gt;&lt;br&gt;Multiplexed Driver&lt;br&gt;AN4: free_count (0–4)&lt;br&gt;AN0: first_free (1–4 / -)&lt;br&gt;Others: OFF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E7490;strokeColor=#0F2A43;strokeWidth=1.5;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="115" width="210" height="145" as="geometry"/>
+        </mxCell>
+
+        <!-- Clock/Reset Distribution Note -->
+        <mxCell id="clk_note" value="&lt;b&gt;Single Clock Domain Distribution&lt;/b&gt;&lt;br&gt;&lt;code&gt;clk&lt;/code&gt; (100 MHz) and sync &lt;code&gt;rst&lt;/code&gt; feed all&lt;br&gt;4 sequential blocks: &lt;i&gt;u_sync_debounce&lt;/i&gt;,&lt;br&gt;&lt;i&gt;u_parking_fsm&lt;/i&gt;, &lt;i&gt;u_gate_timer&lt;/i&gt;, &lt;i&gt;u_seven_seg&lt;/i&gt;.&lt;br&gt;&lt;i&gt;u_slot_encoder&lt;/i&gt; is purely combinational." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2F7;strokeColor=#F59E0B;strokeWidth=1.5;fontColor=#1E293B;fontFamily=Calibri;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="225" y="565" width="265" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- External Outputs (Right) -->
+        <mxCell id="out_seg" value="&lt;b&gt;seg[6:0]&lt;/b&gt;&lt;br&gt;CA–CG (active low)&lt;br&gt;{g,f,e,d,c,b,a}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2F7;strokeColor=#0F2A43;fontColor=#1E293B;fontFamily=Calibri;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="122" width="145" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_an" value="&lt;b&gt;an[7:0]&lt;/b&gt;&lt;br&gt;AN0–AN7 (active low)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2F7;strokeColor=#0F2A43;fontColor=#1E293B;fontFamily=Calibri;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="198" width="145" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_led_slot" value="&lt;b&gt;led_slot[3:0]&lt;/b&gt;&lt;br&gt;LD0–LD3 (H17,K15,J13,N14)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2F7;strokeColor=#0F2A43;fontColor=#1E293B;fontFamily=Calibri;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="275" width="145" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_led_gate" value="&lt;b&gt;led_gate&lt;/b&gt;&lt;br&gt;LD4 (R18), 1 = open" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2F7;strokeColor=#0F2A43;fontColor=#1E293B;fontFamily=Calibri;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="378" width="145" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_led_full" value="&lt;b&gt;led_full&lt;/b&gt;&lt;br&gt;LD5 (V17), 1 = full" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontColor=#1E293B;fontFamily=Calibri;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="472" width="145" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- Unused status note -->
+        <mxCell id="note_unused" value="state_is_full (internal FSM status)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;dashed=1;fontColor=#475569;fontFamily=Calibri;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="815" y="425" width="160" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- EDGES: External Inputs -> u_sync_debounce -->
+        <mxCell id="e_sw" value="raw_in[3:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F2A43;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.13;" edge="1" parent="1" source="in_sw" target="mod_sync">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_entry" value="raw_in[4]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F2A43;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.52;" edge="1" parent="1" source="in_entry" target="mod_sync">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_exit" value="raw_in[5]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F2A43;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.87;" edge="1" parent="1" source="in_exit" target="mod_sync">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- clk / rst -> clock distribution note -->
+        <mxCell id="e_clk" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#F59E0B;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.33;" edge="1" parent="1" source="in_clk" target="clk_note">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_rst" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.77;" edge="1" parent="1" source="in_rst" target="clk_note">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- u_sync_debounce -> u_slot_encoder (sw_clean) -->
+        <mxCell id="e_sw_clean" value="sw_clean[3:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F2A43;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.26;entryX=0;entryY=0.5;" edge="1" parent="1" source="mod_sync" target="mod_enc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- sw_clean branch -> led_slot[3:0] -->
+        <mxCell id="e_led_slot" value="sw_clean[3:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0E7490;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;entryX=0;entryY=0.5;" edge="1" parent="1" target="out_led_slot">
+          <mxGeometry x="0.35" relative="1" as="geometry">
+            <mxPoint x="465" y="180" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="465" y="297"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- u_sync_debounce -> u_parking_fsm (entry_pulse, exit_pulse) -->
+        <mxCell id="e_entry_p" value="entry_pulse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F2A43;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.74;entryX=0;entryY=0.22;" edge="1" parent="1" source="mod_sync" target="mod_fsm">
+          <mxGeometry x="-0.15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="448" y="274"/>
+              <mxPoint x="448" y="361"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_exit_p" value="exit_pulse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F2A43;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.89;entryX=0;entryY=0.45;" edge="1" parent="1" source="mod_sync" target="mod_fsm">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="432" y="304"/>
+              <mxPoint x="432" y="393"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- u_slot_encoder -> u_seven_seg -->
+        <mxCell id="e_ffree" value="first_free[2:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F2A43;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.22;entryX=0;entryY=0.2;" edge="1" parent="1" source="mod_enc" target="mod_seg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_fcnt" value="free_count[2:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F2A43;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.5;entryX=0;entryY=0.45;" edge="1" parent="1" source="mod_enc" target="mod_seg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_full_seg" value="full" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.82;entryX=0;entryY=0.73;" edge="1" parent="1" source="mod_enc" target="mod_seg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- full branch -> u_parking_fsm -->
+        <mxCell id="e_full_fsm" value="full" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;entryX=0;entryY=0.68;" edge="1" parent="1" target="mod_fsm">
+          <mxGeometry x="0.15" relative="1" as="geometry">
+            <mxPoint x="780" y="222" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="780" y="315"/>
+              <mxPoint x="512" y="315"/>
+              <mxPoint x="512" y="425"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- full branch -> led_full -->
+        <mxCell id="e_led_full" value="full" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;entryX=0;entryY=0.5;" edge="1" parent="1" target="out_led_full">
+          <mxGeometry x="0.55" relative="1" as="geometry">
+            <mxPoint x="780" y="315" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="780" y="494"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- u_parking_fsm -> led_gate -->
+        <mxCell id="e_led_gate" value="gate_open" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0E7490;strokeWidth=1.8;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="mod_fsm" target="out_led_gate">
+          <mxGeometry x="0.35" relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- u_parking_fsm -> u_gate_timer (enable = gate_open) -->
+        <mxCell id="e_timer_en" value="enable (gate_open)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0E7490;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;entryX=1;entryY=0.45;" edge="1" parent="1" target="mod_timer">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="758" y="400" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="758" y="592"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- u_gate_timer -> u_parking_fsm (timer_done) -->
+        <mxCell id="e_timer_done" value="timer_done" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#F59E0B;strokeWidth=1.8;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;exitX=0;exitY=0.5;entryX=0;entryY=0.88;" edge="1" parent="1" source="mod_timer" target="mod_fsm">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="505" y="598"/>
+              <mxPoint x="505" y="453"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- state_is_full internal tap -->
+        <mxCell id="e_is_full" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#94A3B8;dashed=1;strokeWidth=1.2;exitX=1;exitY=0.78;entryX=0;entryY=0.5;" edge="1" parent="1" source="mod_fsm" target="note_unused">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- u_seven_seg -> seg / an -->
+        <mxCell id="e_seg" value="seg[6:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F2A43;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.23;entryX=0;entryY=0.5;" edge="1" parent="1" source="mod_seg" target="out_seg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_an" value="an[7:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F2A43;strokeWidth=1.5;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.72;entryX=0;entryY=0.5;" edge="1" parent="1" source="mod_seg" target="out_an">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

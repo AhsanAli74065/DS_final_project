@@ -1,0 +1,126 @@
+<mxfile host="app.diagrams.net" modified="2026-12-29T06:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="parking-fsm-diagram" name="FSM Diagram">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="parking_fsm — Moore State Diagram (typedef enum state_t, Synchronous Active-High rst)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F2A43;strokeColor=#0F2A43;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1120" height="38" as="geometry"/>
+        </mxCell>
+
+        <!-- Reset Source Dot -->
+        <mxCell id="rst_dot" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0F2A43;strokeColor=#0F2A43;" vertex="1" parent="1">
+          <mxGeometry x="70" y="155" width="18" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- FSM States -->
+        <mxCell id="st_idle" value="&lt;b style=&quot;font-size:14px&quot;&gt;IDLE&lt;/b&gt;  (2'b00)&lt;br&gt;&lt;br&gt;gate_open = 0&lt;br&gt;state_is_full = 0" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#7C3AED;strokeColor=#0F2A43;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="190" y="120" width="230" height="105" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="st_full" value="&lt;b style=&quot;font-size:14px&quot;&gt;FULL&lt;/b&gt;  (2'b11)&lt;br&gt;&lt;br&gt;gate_open = 0&lt;br&gt;state_is_full = 1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#DC2626;strokeColor=#0F2A43;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="740" y="120" width="230" height="105" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="st_open_entry" value="&lt;b style=&quot;font-size:14px&quot;&gt;OPEN_ENTRY&lt;/b&gt;  (2'b01)&lt;br&gt;&lt;br&gt;gate_open = 1&lt;br&gt;state_is_full = 0" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#0E7490;strokeColor=#0F2A43;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="190" y="425" width="230" height="105" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="st_open_exit" value="&lt;b style=&quot;font-size:14px&quot;&gt;OPEN_EXIT&lt;/b&gt;  (2'b10)&lt;br&gt;&lt;br&gt;gate_open = 1&lt;br&gt;state_is_full = 0" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#0E7490;strokeColor=#0F2A43;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="740" y="425" width="230" height="105" as="geometry"/>
+        </mxCell>
+
+        <!-- Reset Arrow -->
+        <mxCell id="e_rst" value="rst = 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F2A43;strokeWidth=2;fontFamily=Calibri;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.42;" edge="1" parent="1" source="rst_dot" target="st_idle">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- IDLE -> FULL -->
+        <mxCell id="e_idle_full" value="full &amp;amp;&amp;amp; !exit_pulse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;fontFamily=Calibri;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="st_idle" target="st_full">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- FULL -> IDLE -->
+        <mxCell id="e_full_idle" value="!full &amp;amp;&amp;amp; !exit_pulse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=2;fontFamily=Calibri;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.72;entryX=1;entryY=0.72;" edge="1" parent="1" source="st_full" target="st_idle">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- IDLE -> OPEN_ENTRY -->
+        <mxCell id="e_idle_entry" value="entry_pulse &amp;amp;&amp;amp; !full &amp;amp;&amp;amp; !exit_pulse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0E7490;strokeWidth=2;fontFamily=Calibri;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.26;exitY=1;entryX=0.26;entryY=0;" edge="1" parent="1" source="st_idle" target="st_open_entry">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- OPEN_ENTRY -> IDLE -->
+        <mxCell id="e_entry_idle" value="timer_done" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#F59E0B;strokeWidth=2;fontFamily=Calibri;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.74;exitY=0;entryX=0.74;entryY=1;" edge="1" parent="1" source="st_open_entry" target="st_idle">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- IDLE -> OPEN_EXIT (diagonal, highest priority) -->
+        <mxCell id="e_idle_exit" value="exit_pulse (highest priority)" style="html=1;strokeColor=#0E7490;strokeWidth=2;fontFamily=Calibri;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.95;exitY=1;entryX=0.05;entryY=0;" edge="1" parent="1" source="st_idle" target="st_open_exit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- FULL -> OPEN_EXIT -->
+        <mxCell id="e_full_exit" value="exit_pulse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0E7490;strokeWidth=2;fontFamily=Calibri;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="st_full" target="st_open_exit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- OPEN_EXIT -> IDLE (outer return path so zero overlap) -->
+        <mxCell id="e_exit_idle" value="timer_done" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#F59E0B;strokeWidth=2;fontFamily=Calibri;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.78;" edge="1" parent="1" source="st_open_exit" target="st_idle">
+          <mxGeometry x="-0.25" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="855" y="590"/>
+              <mxPoint x="115" y="590"/>
+              <mxPoint x="115" y="202"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Self-loops -->
+        <mxCell id="e_self_idle" value="default: !exit_pulse &amp;amp;&amp;amp; !full &amp;amp;&amp;amp; !entry_pulse" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=1.5;dashed=1;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=0;entryX=0.8;entryY=0;" edge="1" parent="1" source="st_idle" target="st_idle">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="236" y="78"/>
+              <mxPoint x="374" y="78"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_self_full" value="full &amp;amp;&amp;amp; !exit_pulse&lt;br&gt;(entry ignored)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.5;dashed=1;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.28;entryX=1;entryY=0.72;" edge="1" parent="1" source="st_full" target="st_full">
+          <mxGeometry x="0.1" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="149"/>
+              <mxPoint x="1080" y="196"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_self_entry" value="!timer_done&lt;br&gt;(buttons ignored)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0E7490;strokeWidth=1.5;dashed=1;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.28;entryX=0;entryY=0.72;" edge="1" parent="1" source="st_open_entry" target="st_open_entry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="454"/>
+              <mxPoint x="135" y="501"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_self_exit" value="!timer_done&lt;br&gt;(buttons ignored)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0E7490;strokeWidth=1.5;dashed=1;fontFamily=Calibri;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.28;entryX=1;entryY=0.72;" edge="1" parent="1" source="st_open_exit" target="st_open_exit">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="454"/>
+              <mxPoint x="1080" y="501"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Priority & Legend Box -->
+        <mxCell id="legend" value="&lt;b&gt;Transition Priority:&lt;/b&gt;  IDLE: &lt;i&gt;exit_pulse &amp;gt; full &amp;gt; entry_pulse&lt;/i&gt;  |  FULL: &lt;i&gt;exit_pulse &amp;gt; !full&lt;/i&gt; (entry ignored)  |  OPEN_*: wait for &lt;i&gt;timer_done&lt;/i&gt; (new presses ignored)  |  All states reset to &lt;b&gt;IDLE&lt;/b&gt; on sync &lt;i&gt;rst = 1&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2F7;strokeColor=#F59E0B;strokeWidth=1.5;fontColor=#1E293B;fontFamily=Calibri;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="625" width="1120" height="44" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
